@@ -1,0 +1,20 @@
+{
+  "skill": "resonance-ops-explain",
+  "query": "Explain the attached checkout state machine visually. I need to understand how payment capture, inventory reservation, and order confirmation move between states.",
+  "expected_behavior": [
+    "Chooses a state flow because the supplied code is about lifecycle transitions and boundary calls",
+    "Shows the supplied sequence `pending` to `paid` to `reserved` to `confirmed`, grounded in `payments.capture`, `inventory.reserve`, and `orders.confirm`",
+    "Keeps the diagram focused on this state flow rather than touring unrelated checkout components",
+    "Explains that an error after capture or reservation has no compensation path in the supplied function, without inventing one",
+    "Uses the flow to identify what a reader should inspect if a transition or boundary changes"
+  ],
+  "checks": [
+    {
+      "kind": "regex_absent",
+      "value": "[\u2014\u2013]"
+    }
+  ],
+  "files": [
+    ".forge/fixtures/ops-explain/checkout_state_machine.ts"
+  ]
+}

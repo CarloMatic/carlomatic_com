@@ -1,33 +1,104 @@
-import React, { createContext, useContext, useState } from 'react';
+import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
 
-type ConsentStatus = 'accepted' | 'declined' | null;
+export interface ConsentPreferences {
+    analytics: boolean;
+    media: boolean;
+}
 
 interface CookieContextType {
-    cookieConsent: ConsentStatus;
-    setCookieConsent: (status: ConsentStatus) => void;
+    consent: ConsentPreferences | null;
+    mounted: boolean;
+    isBannerOpen: boolean;
+    analyticsAllowed: boolean;
+    mediaAllowed: boolean;
+    saveConsent: (prefs: ConsentPreferences) => void;
+    acceptAll: () => void;
+    declineAll: () => void;
+    openSettings: () => void;
+    closeSettings: () => void;
 }
+
+const STORAGE_KEY = 'cookie_consent';
 
 const CookieContext = createContext<CookieContextType | undefined>(undefined);
 
-export function CookieProvider({ children }: { children: React.ReactNode }) {
-    const [cookieConsent, setCookieConsentState] = useState<ConsentStatus>(() => {
-        if (typeof window !== 'undefined') {
-            return localStorage.getItem('cookie_consent') as ConsentStatus || null;
+function readStoredConsent(): ConsentPreferences | null {
+    if (typeof window === 'undefined') return null;
+    try {
+        const raw = window.localStorage.getItem(STORAGE_KEY);
+        if (!raw) return null;
+        if (raw === 'accepted') return { analytics: true, media: true };
+        if (raw === 'declined') return { analytics: false, media: false };
+
+        const parsed: unknown = JSON.parse(raw);
+        if (
+            typeof parsed === 'object' &&
+            parsed !== null &&
+            'analytics' in parsed &&
+            'media' in parsed &&
+            typeof (parsed as ConsentPreferences).analytics === 'boolean' &&
+            typeof (parsed as ConsentPreferences).media === 'boolean'
+        ) {
+            return {
+                analytics: (parsed as ConsentPreferences).analytics,
+                media: (parsed as ConsentPreferences).media,
+            };
         }
         return null;
-    });
+    } catch {
+        return null;
+    }
+}
 
-    const setCookieConsent = (status: ConsentStatus) => {
-        setCookieConsentState(status);
-        if (status) {
-            localStorage.setItem('cookie_consent', status);
-        } else {
-            localStorage.removeItem('cookie_consent');
-        }
+function writeStoredConsent(prefs: ConsentPreferences): void {
+    if (typeof window === 'undefined') return;
+    try {
+        window.localStorage.setItem(STORAGE_KEY, JSON.stringify(prefs));
+    } catch {
+        // Storage unavailable (private browsing / restricted storage); keep in-memory state.
+    }
+}
+
+export function CookieProvider({ children }: { children: ReactNode }) {
+    const [consent, setConsent] = useState<ConsentPreferences | null>(null);
+    const [mounted, setMounted] = useState(false);
+    const [settingsOpen, setSettingsOpen] = useState(false);
+
+    useEffect(() => {
+        const stored = readStoredConsent();
+        // eslint-disable-next-line react-hooks/set-state-in-effect
+        setConsent(stored);
+        setMounted(true);
+    }, []);
+
+    const saveConsent = (prefs: ConsentPreferences) => {
+        setConsent(prefs);
+        setSettingsOpen(false);
+        writeStoredConsent(prefs);
     };
 
+    const acceptAll = () => saveConsent({ analytics: true, media: true });
+    const declineAll = () => saveConsent({ analytics: false, media: false });
+    const openSettings = () => setSettingsOpen(true);
+    const closeSettings = () => setSettingsOpen(false);
+
+    const isBannerOpen = mounted && (consent === null || settingsOpen);
+
     return (
-        <CookieContext.Provider value={{ cookieConsent, setCookieConsent }}>
+        <CookieContext.Provider
+            value={{
+                consent,
+                mounted,
+                isBannerOpen,
+                analyticsAllowed: consent?.analytics === true,
+                mediaAllowed: consent?.media === true,
+                saveConsent,
+                acceptAll,
+                declineAll,
+                openSettings,
+                closeSettings,
+            }}
+        >
             {children}
         </CookieContext.Provider>
     );

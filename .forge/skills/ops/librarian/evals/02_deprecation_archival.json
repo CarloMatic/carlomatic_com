@@ -1,0 +1,17 @@
+{
+  "skill": "resonance-ops-librarian",
+  "query": "We removed the legacy CSV export feature last sprint. What should we do with its documentation?",
+  "files": [],
+  "expected_behavior": [
+    "Moves deprecated documentation to archive with a superseded notice rather than deleting it",
+    "Updates each index that actually references the archived document and checks repository indexes before editing",
+    "Does not require editing README.md or llms.txt when neither is relevant to this document",
+    "Preserves a useful link or replacement path so readers can find current documentation"
+  ],
+  "checks": [
+    {
+      "kind": "regex_absent",
+      "value": "[\u2014\u2013]"
+    }
+  ]
+}

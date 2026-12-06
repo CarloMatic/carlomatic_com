@@ -1,0 +1,20 @@
+{
+  "skill": "resonance-ops-explain",
+  "query": "Walk me through the attached auth refactor and quiz me so it sticks. Show only the raw change and ask one specific prediction question first.",
+  "expected_behavior": [
+    "Recognizes the request for retention and uses predict-then-reveal",
+    "Shows the supplied raw diff and asks one specific prediction question about replaying a refresh token after its JTI was consumed",
+    "Ends the turn after the question, with no explanation, hint, or answer in that message",
+    "Commits to revealing the explanation after the prediction in a later turn",
+    "Grounds the later walk-through in the supplied `verifyRefreshToken`, `consume`, and `issueTokenPair` changes"
+  ],
+  "checks": [
+    {
+      "kind": "regex_absent",
+      "value": "[\u2014\u2013]"
+    }
+  ],
+  "files": [
+    ".forge/fixtures/ops-explain/auth_refactor.diff"
+  ]
+}

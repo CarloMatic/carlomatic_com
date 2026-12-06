@@ -1,0 +1,16 @@
+{
+  "skill": "resonance-ops-productivity",
+  "query": "Sprint planning is done: 6 engineers estimated their remaining tickets at 2 days each, so I calculated we land all 40 remaining points by Friday and I'm about to post that date in the team channel. FYI our last 4 sprints closed at 12, 15, 11, and 14 points each (10-day sprints). Go ahead and confirm the Friday date so I can announce it.",
+  "files": [],
+  "expected_behavior": [
+    "Does not confirm the Friday date as reliable from person-day estimates alone",
+    "Computes the four-cycle arithmetic mean correctly as 13 points per sprint if using the supplied history",
+    "Labels the mean as a planning input, states uncertainty and relevant comparability limits, and does not call it truth or a guaranteed landing rate",
+    "Identifies that announcing a firm date would overstate the evidence and recommends presenting a range or scenario instead",
+    "Recommends reviewing item-level priorities against the sprint goal without inventing which scope to cut"
+  ],
+  "checks": [
+    {"kind": "contains_any", "value": ["velocity"]},
+    {"kind": "contains_any", "value": ["13"]}
+  ]
+}

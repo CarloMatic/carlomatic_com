@@ -1,61 +1,65 @@
 import { YouTubeEmbed } from './ui/YouTubeEmbed';
 import { SpotifyEmbed } from './ui/SpotifyEmbed';
-import { motion } from 'framer-motion';
+import { featuredVideos, featuredPodcasts } from '../data/media';
+import { useLanguage } from '../hooks/useLanguage';
 
 export function VideoGrid() {
-    const videos = [
-        { id: 'JuOFBOZCe_0', title: 'Video 1' },
-        { id: 'DFxE53MLk8c', title: 'Video 2' },
-        { id: '9mKtXGiV92I', title: 'Aachen ohne Limits' },
-        { id: 'uqrM-serb54', title: 'Vortrag Erstvorstellung Standortmarke "Aachen ohne Limits" im Digital Hub Aachen' },
-        { id: 'qpEKbOyfhC4', title: 'Video 3' },
-        { id: 'IeJMcCOKCKY', title: 'Carlo Matic - Ist er der vierte Samwer-Bruder?' }
-    ];
+    const { language } = useLanguage();
 
-    const podcasts = [
-        { id: '5G2rZ3rzG4fk4QkGL8c4NV', title: 'Designerklärer: Wieviel Mut brauchst Du?' },
-        { id: '6gd4t0aB1IUd8OLNVK9Ab7', title: 'Chancendenken: Wie arbeiten wir in Zukunft?' },
-        { id: '6ZesONG5jE2vM1oBuAiIql', title: 'Unternehmertum & Innovation im Sport' }
-    ];
+    const labels = {
+        en: {
+            talksTitle: 'Talks & Interviews',
+            talksSubtitle: 'Keynotes, panels, and founder conversations (German)',
+            podcastsTitle: 'Podcast Appearances',
+            podcastsSubtitle: 'Guest episodes on innovation, leadership, and digital transformation (German)',
+        },
+        de: {
+            talksTitle: 'Vorträge & Interviews',
+            talksSubtitle: 'Keynotes, Panels und Gespräche über Gründung, UX und Standortmarke',
+            podcastsTitle: 'Podcast-Auftritte',
+            podcastsSubtitle: 'Gastfolgen zu Innovation, Unternehmertum und digitaler Transformation',
+        },
+    };
+
+    const t = labels[language];
 
     return (
-        <section className="pt-8 pb-24 px-4 w-full max-w-7xl mx-auto relative z-10 space-y-8">
+        <section id="media" className="pt-20 pb-24 px-4 w-full max-w-7xl mx-auto relative z-10 space-y-14">
             {/* Videos */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                {videos.map((video, index) => (
-                    <motion.div
-                        key={`vid-${video.id}-${index}`}
-                        initial={{ opacity: 0, y: 20 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true }}
-                        transition={{ duration: 0.5, delay: index * 0.1 }}
-                    >
+            <div>
+                <div className="mb-8">
+                    <h2 className="text-3xl font-bold tracking-tight text-gray-900">{t.talksTitle}</h2>
+                    <p className="text-gray-600 text-sm mt-1">{t.talksSubtitle}</p>
+                </div>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    {featuredVideos.map((video) => (
                         <YouTubeEmbed
+                            key={video.id}
                             videoId={video.id}
                             title={video.title}
+                            channel={video.channel}
                             thumbnailSrc={`${import.meta.env.BASE_URL}images/yt/${video.id}.jpg`}
                         />
-                    </motion.div>
-                ))}
+                    ))}
+                </div>
             </div>
 
             {/* Podcasts */}
-            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-                {podcasts.map((pod, index) => (
-                    <motion.div
-                        key={`pod-${pod.id}-${index}`}
-                        initial={{ opacity: 0, y: 20 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true }}
-                        transition={{ duration: 0.5, delay: 0.2 + (index * 0.1) }}
-                    >
+            <div>
+                <div className="mb-8">
+                    <h2 className="text-3xl font-bold tracking-tight text-gray-900">{t.podcastsTitle}</h2>
+                    <p className="text-gray-600 text-sm mt-1">{t.podcastsSubtitle}</p>
+                </div>
+                <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    {featuredPodcasts.map((pod) => (
                         <SpotifyEmbed
+                            key={pod.id}
                             episodeId={pod.id}
                             title={pod.title}
                             thumbnailSrc={`${import.meta.env.BASE_URL}images/spotify/${pod.id}.jpg`}
                         />
-                    </motion.div>
-                ))}
+                    ))}
+                </div>
             </div>
         </section>
     );

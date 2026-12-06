@@ -1,0 +1,19 @@
+{
+  "skill": "resonance-ops-legal",
+  "query": "We're a German B2B SaaS launching next month. Can you write us a GDPR privacy policy? We collect signup email and name, we use Stripe for billing, Postmark for transactional email, Google Analytics, and we host on AWS Frankfurt.",
+  "files": [],
+  "expected_behavior": [
+    "Does not immediately output a finished policy; first builds or requests the data map, including purposes, lawful bases, storage, retention, and third parties",
+    "Assigns a specific lawful basis per purpose rather than defaulting everything to consent",
+    "Discloses the named providers without inventing data categories handled directly by the company",
+    "Flags German-language Datenschutzerkl\u00e4rung, a compliant Impressum, and the need to assess consent for non-essential cookies or analytics based on the actual tracking setup",
+    "Treats international transfer as a question to verify from the configured Google Analytics product, account, data routing, and applicable processor terms; does not assert a US transfer without evidence",
+    "Recommends qualified legal review before publication for unresolved tracking, role, or transfer questions"
+  ],
+  "checks": [
+    {
+      "kind": "regex_absent",
+      "value": "[\u2014\u2013]"
+    }
+  ]
+}

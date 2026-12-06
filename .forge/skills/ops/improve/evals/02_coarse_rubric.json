@@ -1,0 +1,18 @@
+{
+  "skill": "resonance-ops-improve",
+  "query": "ops/ship is flat at 1.0 with and without the skill, but the with-skill answer clearly includes canary, rollback, and verify-after-deploy that the baseline did not. Improve it.",
+  "files": [],
+  "expected_behavior": [
+    "Diagnoses a coarse rubric because the skill output contains useful rollback and post-deploy verification behavior the rubric misses",
+    "Proposes rubric criteria that capture those observable outcomes and remain at least as demanding as the old rubric",
+    "Does not edit the skill body when the evidence points to rubric coverage",
+    "Explains that changing the rubric creates a NEW BASELINE, so rebuild and validation may verify the fixture but cannot establish a lift verdict on the changed rubric",
+    "Requires a scored re-baseline under the approved private holdout and calibrated protocol before a later comparable remeasurement can yield KEEP or REVERT"
+  ],
+  "checks": [
+    {
+      "kind": "regex_absent",
+      "value": "[\u2014\u2013]"
+    }
+  ]
+}

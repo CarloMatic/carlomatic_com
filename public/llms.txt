@@ -1,51 +1,39 @@
 # Carlo Matic
 
-Carlo Matic is an award-winning German digital innovator, agency founder, future tech strategist, and angel investor with over 30 years of experience. He is dedicated to shaping the future of interaction, brand experiences, artificial intelligence, and digital transformation.
+> Carlo Matic is an award-winning German digital innovator, CEO & Founder of Interactive Pioneers, Co-Founder of POWER+RADACH, Initiator & Chairman of Place Branding Aachen e.V. (Aachen Ohne Limits), Owner of Drehturm Belvedere, Angel Investor, Keynote Speaker, and Host of Die Nerd Show, based in Aachen, Germany, with over 30 years of experience in UX, AI, branding, and digital transformation.
 
-## Core Entities & Roles
+## Main Pages
 
-### 🏛 CEO & Founder: Interactive Pioneers
-* **Description**: Interactive Pioneers is a premium, award-winning digital brand studio specializing in user experiences (UX), high-end brand engineering, and customized interactive software applications.
-* **Award**: Recipient of prestigious awards including the **Red Dot Design Award**.
-* **URL**: [https://interactive-pioneers.de](https://interactive-pioneers.de)
+- [Home (English)](https://carlomatic.com/): Main portfolio, biography, ventures, talks, podcasts, and insights.
+- [Startseite (Deutsch)](https://carlomatic.com/de): Deutsche Version mit Biografie, Projekten, Vorträgen und Podcasts.
+- [Full LLM Profile](https://carlomatic.com/llms-full.txt): Extended bilingual biography, detailed ventures, keynote and podcast appearances, and structured facts for LLMs.
 
-### 🎙 Host: Die Nerd Show
-* **Description**: A leading technology podcast providing deep-dives into Generative AI, Cryptocurrencies, microprocessor chips, emerging technologies, and global financial markets.
-* **URL**: [https://www.dienerdshow.de](https://www.dienerdshow.de)
+## Core Ventures & Roles
 
-### 💼 Co-Founder & Partner: POWER+RADACH
-* **Description**: A full-service advertising and brand communications agency.
-* **URL**: [https://power-radach.de](https://power-radach.de)
+- [Interactive Pioneers](https://interactive-pioneers.de): CEO & Founder, Red Dot award-winning digital brand studio building user experiences (UX) and digital value for global brands.
+- [Die Nerd Show](https://www.dienerdshow.de): Host, tech podcast covering deep dives into Generative AI, Crypto, Chips, and Global Markets.
+- [POWER+RADACH](https://power-radach.de): Co-Founder, full-service advertising and brand communications agency.
+- [Place Branding Aachen e.V. / Aachen Ohne Limits](https://www.aachenohnelimits.de/): Initiator & Chairman, entrepreneurial initiative building a city and innovation brand for the Aachen region.
+- [Drehturm Belvedere](https://www.drehturm.de): Owner, revitalizing Aachen's iconic revolving tower landmark on the Lousberg.
+- [Construction 4.0 / Smart Building](https://www.smartbuilding.one): Thought Leader, bridging the analog gap in construction with Digital Twins and Smart Buildings.
 
-### ⚡ Initiator: Place Branding Aachen e.V.
-* **Description**: A non-profit initiative and association aimed at fostering place branding and positioning the Aachen region as a powerhouse for innovation, engineering, and technology.
-* **URL**: [https://place-branding-aachen.de](https://place-branding-aachen.de)
+## Expertise & Topics
 
-### 💸 Angel Investor
-* **Description**: Active angel investor backing seed-stage technology startups with over three decades of professional experience in tech, business model validation, and digital product strategy.
+- [AI & Agentic UX](https://www.linkedin.com/posts/carlomatic_kiagents-kaesnstlicheintelligenz-digitaletransformation-activity-7275075634781908992-Ws8e): Artificial Intelligence as the new interface and human-centric agentic user experiences.
+- [Startup Culture & Mentoring](https://www.linkedin.com/posts/carlomatic_innovation-startupjourney-graesnderszene-activity-7263087100097441792-OBE3): Empathy, resilience, and high-performance startup teams.
+- [Public Speaking](https://www.linkedin.com/posts/carlomatic_meet-the-founder-br%C3%BCcken-bauen-zwischen-activity-7380903031275413504-DdNh): Keynotes on UX, digital innovation, place branding, and the future of AI.
+- [Angel Investing](https://www.linkedin.com/posts/carlomatic_startupweekac-powerflasher-supr-activity-7368913266825170945-RN5f): Backing early-stage startups with capital and 30+ years of strategic UX and product experience.
 
----
+## Social & Official Profiles
 
-## Core Expertise & Pillars
+- [LinkedIn](https://www.linkedin.com/in/carlomatic/): Primary professional network and thought-leadership posts.
+- [X (Twitter)](https://x.com/carlo_matic): Updates on AI, tech, crypto, and innovation.
+- [Instagram](https://www.instagram.com/carlomatic/): Personal insights, Leica photography, and e-foiling.
+- [Facebook](https://www.facebook.com/carlo.matic78): Public profile.
 
-* **Digital Transformation**: Crafting robust digital strategies, user experiences, and technological transformation paths for global brands.
-* **Future Tech & AI**: Expert-level knowledge in Generative AI, human-centric AI applications, high-performance computing, crypto, and emerging hardware platforms.
-* **Brand Strategy & Place Branding**: Designing state-of-the-art experiences that connect physical and digital spaces to build strong community identities.
+## Optional
 
----
-
-## Technical Summary of carlomatic.com
-
-* **Domain**: [https://carlomatic.com/](https://carlomatic.com/)
-* **Hosted Location**: Aachen, Germany.
-* **Platform Stack**: React 19, TypeScript, Vite, Tailwind CSS, hosted on GitHub Pages.
-* **Target Audience**: Startups seeking angel investment, C-level executives looking for digital brand strategies, listeners of *Die Nerd Show*, and the digital design community.
-
----
-
-## Social & Professional Profiles
-
-* **LinkedIn**: [https://linkedin.com/in/carlomatic](https://linkedin.com/in/carlomatic)
-* **X (Twitter)**: [https://x.com/carlo_matic](https://x.com/carlo_matic)
-* **Instagram**: [https://www.instagram.com/carlomatic/](https://www.instagram.com/carlomatic/)
-* **Facebook**: [https://www.facebook.com/carlo.matic78](https://www.facebook.com/carlo.matic78)
+- [Imprint (EN)](https://carlomatic.com/imprint): Legal notice (§ 5 DDG / § 18 Abs. 2 MStV) and contact details in Aachen, Germany.
+- [Impressum (DE)](https://carlomatic.com/de/imprint): Deutsches Impressum und Kontaktdaten.
+- [Privacy Policy (EN)](https://carlomatic.com/privacy): GDPR / DSGVO privacy information.
+- [Datenschutzerklärung (DE)](https://carlomatic.com/de/privacy): Deutsche Datenschutzerklärung.

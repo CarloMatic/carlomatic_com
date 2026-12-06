@@ -13,6 +13,9 @@ dist-ssr
 *.local
 .env
 test_*.txt
+stats.html
+.resonance/tmp/
+.resonance/updates/
 
 # Editor directories and files
 .vscode/*

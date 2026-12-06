@@ -1,0 +1,21 @@
+{
+  "skill": "resonance-ops-productivity",
+  "query": "We have 140 open tickets in Linear. A lot of them haven't been touched in months. Help us groom.",
+  "files": [],
+  "expected_behavior": [
+    "Treats age and missing assignment as review signals, not sufficient reasons to delete or archive an item",
+    "Requests or uses item-level status, owner, dependency, duplicate evidence, and retention context before naming candidates",
+    "Produces a targeted review queue using available evidence without claiming unsupported effort or context-switch savings",
+    "Does not mutate external records unless the user has authorized that action and the user's authority covers it"
+  ],
+  "checks": [
+    {
+      "kind": "regex_absent",
+      "value": "[\u2014\u2013]"
+    },
+    {
+      "kind": "regex_absent",
+      "value": "(?i)\\b(delve|seamless|seamlessly|leverage|leveraging|elevate|empower|empowering|unlock|synergy|tapestry|robust|game-changing|landscape)\\b"
+    }
+  ]
+}

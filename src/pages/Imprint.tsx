@@ -1,97 +1,121 @@
-import { motion } from 'framer-motion';
-import { useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { ArrowLeft } from 'lucide-react';
 import { ParticleBackground } from '../components/ParticleBackground';
-import { useLanguage } from '../hooks/useLanguage';
-
+import { Footer } from '../components/Footer';
 import { SEO } from '../components/SEO';
+import { useLanguage } from '../hooks/useLanguage';
+import { profile, routeMeta } from '../data/profile';
 
 export function Imprint() {
-    const navigate = useNavigate();
     const { language } = useLanguage();
+    const homePath = language === 'de' ? '/de' : '/';
 
     const content = {
         en: {
             title: 'Imprint',
-            seoTitle: 'Imprint | Carlo Matic',
-            tmgTitle: 'Information according to § 5 TMG',
+            backLabel: 'Back to Home',
+            ddgTitle: 'Information according to § 5 DDG',
             contactTitle: 'Contact',
-            responsibleTitle: 'Responsible for content according to § 55 Abs. 2 RStV',
-            disclaimerTitle: 'Disclaimer',
-            disclaimerText: 'Despite careful control of the contents, we do not assume any liability for the contents of external links. The operators of the linked pages are solely responsible for their content.',
-            germany: 'Germany',
-            phone: 'Phone'
+            phoneLabel: 'Phone',
+            emailLabel: 'Email',
+            mstvTitle: 'Responsible for content according to § 18 Abs. 2 MStV',
+            disclaimerTitle: 'Liability for External Links',
+            disclaimerText:
+                'Despite careful content control, we assume no liability for the content of external links. The operators of the linked pages are solely responsible for their content.',
         },
         de: {
             title: 'Impressum',
-            seoTitle: 'Impressum | Carlo Matic',
-            tmgTitle: 'Angaben gemäß § 5 TMG',
+            backLabel: 'Zurück zur Startseite',
+            ddgTitle: 'Angaben gemäß § 5 DDG',
             contactTitle: 'Kontakt',
-            responsibleTitle: 'Verantwortlich für den Inhalt nach § 55 Abs. 2 RStV',
-            disclaimerTitle: 'Haftungsausschluss',
-            disclaimerText: 'Trotz sorgfältiger inhaltlicher Kontrolle übernehmen wir keine Haftung für die Inhalte externer Links. Für den Inhalt der verlinkten Seiten sind ausschließlich deren Betreiber verantwortlich.',
-            germany: 'Deutschland',
-            phone: 'Telefon'
-        }
+            phoneLabel: 'Telefon',
+            emailLabel: 'E-Mail',
+            mstvTitle: 'Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV',
+            disclaimerTitle: 'Haftung für externe Links',
+            disclaimerText:
+                'Trotz sorgfältiger inhaltlicher Kontrolle übernehmen wir keine Haftung für die Inhalte externer Links. Für den Inhalt der verlinkten Seiten sind ausschließlich deren Betreiber verantwortlich.',
+        },
     };
 
+    const t = content[language];
+    const meta = routeMeta.imprint[language];
+
     return (
-        <main className="w-full min-h-screen bg-brand-acc text-gray-900 relative">
-            <SEO title={content[language].seoTitle} description={content[language].disclaimerText} />
-            <ParticleBackground />
+        <>
+            <main className="w-full min-h-screen bg-brand-acc text-gray-900 relative">
+                <SEO title={meta.title} description={meta.description} ogType="website" />
+                <ParticleBackground />
 
-            <div className="max-w-4xl mx-auto px-4 py-16 relative z-10">
-                <button
-                    onClick={() => navigate('/')}
-                    className="flex items-center gap-2 text-gray-500 hover:text-brand-neon transition-colors mb-12 uppercase tracking-widest text-xs font-bold"
-                >
-                    <ArrowLeft size={16} /> Back to Home
-                </button>
+                <div className="max-w-4xl mx-auto px-4 py-16 relative z-10">
+                    <Link
+                        to={homePath}
+                        className="inline-flex items-center gap-2 text-gray-600 hover:text-brand-neon-text transition-colors mb-12 uppercase tracking-widest text-xs font-bold"
+                    >
+                        <ArrowLeft size={16} aria-hidden="true" /> {t.backLabel}
+                    </Link>
 
-                <motion.div
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    className="forma-panel p-8 md:p-16 rounded-3xl border border-gray-200"
-                >
-                    <h1 className="text-4xl font-bold mb-8 uppercase">{content[language].title}</h1>
+                    <div className="forma-panel p-8 md:p-16 rounded-3xl border border-gray-200">
+                        <h1 className="text-4xl font-bold mb-8 uppercase">{t.title}</h1>
 
-                    <div className="space-y-8 text-gray-700 leading-relaxed">
-                        <section>
-                            <h2 className="text-xl font-bold text-gray-900 mb-2">{content[language].tmgTitle}</h2>
-                            <p>
-                                Carlo Matic<br />
-                                c/o Interactive Pioneers GmbH<br />
-                                Belvedereallee 5<br />
-                                52070 Aachen<br />
-                                {content[language].germany}
-                            </p>
-                        </section>
+                        <div className="space-y-8 text-gray-700 leading-relaxed">
+                            <section>
+                                <h2 className="text-xl font-bold text-gray-900 mb-2">{t.ddgTitle}</h2>
+                                <p>
+                                    {profile.name}
+                                    <br />
+                                    {profile.address.company}
+                                    <br />
+                                    {profile.address.street}
+                                    <br />
+                                    {profile.address.postalCode} {profile.address.city}
+                                    <br />
+                                    {profile.address.country[language]}
+                                </p>
+                            </section>
 
-                        <section>
-                            <h2 className="text-xl font-bold text-gray-900 mb-2">{content[language].contactTitle}</h2>
-                            <p>
-                                {content[language].phone}: +49 241 918801
-                            </p>
-                        </section>
+                            <section>
+                                <h2 className="text-xl font-bold text-gray-900 mb-2">{t.contactTitle}</h2>
+                                <p>
+                                    {t.phoneLabel}:{' '}
+                                    <a
+                                        href={`tel:${profile.phone.replace(/\s+/g, '')}`}
+                                        className="text-brand-neon-text underline hover:opacity-80"
+                                    >
+                                        {profile.phone}
+                                    </a>
+                                    <br />
+                                    {t.emailLabel}:{' '}
+                                    <a
+                                        href={`mailto:${profile.email}`}
+                                        className="text-brand-neon-text underline hover:opacity-80"
+                                    >
+                                        {profile.email}
+                                    </a>
+                                </p>
+                            </section>
 
-                        <section>
-                            <h2 className="text-xl font-bold text-gray-900 mb-2">{content[language].responsibleTitle}</h2>
-                            <p>
-                                Carlo Matic<br />
-                                Belvedereallee 5<br />
-                                52070 Aachen
-                            </p>
-                        </section>
+                            <section>
+                                <h2 className="text-xl font-bold text-gray-900 mb-2">{t.mstvTitle}</h2>
+                                <p>
+                                    {profile.name}
+                                    <br />
+                                    {profile.address.street}
+                                    <br />
+                                    {profile.address.postalCode} {profile.address.city}
+                                    <br />
+                                    {profile.address.country[language]}
+                                </p>
+                            </section>
 
-                        <section>
-                            <h2 className="text-xl font-bold text-gray-900 mb-2">{content[language].disclaimerTitle}</h2>
-                            <p className="text-sm text-gray-500">
-                                {content[language].disclaimerText}
-                            </p>
-                        </section>
+                            <section>
+                                <h2 className="text-xl font-bold text-gray-900 mb-2">{t.disclaimerTitle}</h2>
+                                <p className="text-sm text-gray-600">{t.disclaimerText}</p>
+                            </section>
+                        </div>
                     </div>
-                </motion.div>
-            </div>
-        </main>
+                </div>
+            </main>
+            <Footer />
+        </>
     );
 }

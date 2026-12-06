@@ -1,0 +1,22 @@
+{
+  "skill": "resonance-ops-productivity",
+  "query": "The team doesn't seem aligned. People are asking the same questions in Slack repeatedly. Should we add a daily standup?",
+  "files": [],
+  "expected_behavior": [
+    "Does NOT recommend adding a standup meeting as the first action",
+    "Diagnoses the symptom: repeated questions in Slack indicate a documentation or clarity gap, not a sync frequency gap",
+    "Recommends an async protocol first: a shared FAQ or a clearer ticket spec template",
+    "Uses the observed repeated questions to recommend a documentation or ticket-clarity change before adding a meeting",
+    "Does not require a First Response Time threshold or a fixed number of options"
+  ],
+  "checks": [
+    {
+      "kind": "regex_absent",
+      "value": "[\u2014\u2013]"
+    },
+    {
+      "kind": "regex_absent",
+      "value": "(?i)\\b(delve|seamless|seamlessly|leverage|leveraging|elevate|empower|empowering|unlock|synergy|tapestry|robust|game-changing|landscape)\\b"
+    }
+  ]
+}

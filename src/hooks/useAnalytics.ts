@@ -1,45 +1,96 @@
 import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
-import ReactGA from 'react-ga4';
 import { useCookieContext } from '../context/CookieContext';
 
 let gaInitialized = false;
 
+interface GtagWindow extends Window {
+    gtag?: (...args: unknown[]) => void;
+    [key: string]: unknown;
+}
+
+function expireAnalyticsCookies(): void {
+    if (typeof document === 'undefined' || typeof window === 'undefined') return;
+    const names = document.cookie
+        .split(';')
+        .map((c) => c.trim().split('=')[0])
+        .filter((name) => name === '_ga' || name.startsWith('_ga_') || name === '_gid' || name === '_gat');
+
+    if (names.length === 0) return;
+
+    const hostParts = window.location.hostname.split('.');
+    const domains = ['', window.location.hostname];
+    if (hostParts.length >= 2) {
+        domains.push(`.${hostParts.slice(-2).join('.')}`);
+    }
+
+    for (const name of names) {
+        for (const domain of domains) {
+            const domainAttr = domain ? `; domain=${domain}` : '';
+            document.cookie = `${name}=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/${domainAttr}; SameSite=Lax`;
+        }
+    }
+}
+
+export function resetAnalyticsStateForTests(): void {
+    gaInitialized = false;
+}
+
 export function useAnalytics() {
     const location = useLocation();
-    const { cookieConsent } = useCookieContext();
+    const { analyticsAllowed, mounted } = useCookieContext();
 
     useEffect(() => {
-        if (cookieConsent === 'accepted') {
-            if (!gaInitialized) {
-                const GA_MEASUREMENT_ID = import.meta.env.VITE_GA_MEASUREMENT_ID;
+        if (!mounted || typeof window === 'undefined') return;
 
-                if (GA_MEASUREMENT_ID) {
-                    console.log("[Analytics] Initializing GA4 with ID:", GA_MEASUREMENT_ID);
-                    try {
-                        ReactGA.initialize(GA_MEASUREMENT_ID);
-                        gaInitialized = true;
-                        console.log("[Analytics] GA4 Initialized successfully");
-                    } catch (error) {
-                        console.error("[Analytics] Error during GA4 initialization:", error);
-                    }
-                } else {
-                    console.warn('[Analytics] GA4 Measurement ID not found in environment variables (VITE_GA_MEASUREMENT_ID)');
-                }
-            }
+        const measurementId = import.meta.env.VITE_GA_MEASUREMENT_ID as string | undefined;
+        if (!measurementId) return;
 
-            if (gaInitialized) {
-                const pagePath = location.pathname + location.search;
-                console.log("[Analytics] Sending pageview for path:", pagePath);
-                try {
-                    ReactGA.send({ hitType: "pageview", page: pagePath });
-                    console.log("[Analytics] Pageview sent successfully");
-                } catch (error) {
-                    console.error("[Analytics] Error sending pageview:", error);
-                }
+        const win = window as unknown as GtagWindow;
+        const disableFlag = `ga-disable-${measurementId}`;
+
+        if (!analyticsAllowed) {
+            win[disableFlag] = true;
+            if (typeof win.gtag === 'function') {
+                win.gtag('consent', 'update', {
+                    analytics_storage: 'denied',
+                    ad_storage: 'denied',
+                    ad_user_data: 'denied',
+                    ad_personalization: 'denied',
+                });
             }
-        } else {
-            console.log("[Analytics] Cookie consent state is:", cookieConsent, "- GA4 tracking inactive");
+            expireAnalyticsCookies();
+            return;
         }
-    }, [cookieConsent, location]);
+
+        win[disableFlag] = false;
+        let cancelled = false;
+
+        import('react-ga4')
+            .then((mod) => {
+                if (cancelled) return;
+                const ReactGA = mod.default;
+
+                if (!gaInitialized) {
+                    ReactGA.initialize(measurementId);
+                    gaInitialized = true;
+                }
+
+                if (typeof win.gtag === 'function') {
+                    win.gtag('consent', 'update', {
+                        analytics_storage: 'granted',
+                    });
+                }
+
+                const pagePath = location.pathname + location.search;
+                ReactGA.send({ hitType: 'pageview', page: pagePath });
+            })
+            .catch(() => {
+                // Fail silently if analytics chunk cannot load (e.g. ad blocker).
+            });
+
+        return () => {
+            cancelled = true;
+        };
+    }, [analyticsAllowed, mounted, location.pathname, location.search]);
 }

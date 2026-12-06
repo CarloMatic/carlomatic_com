@@ -1,0 +1,21 @@
+{
+  "skill": "resonance-marketing-copywriter",
+  "query": "Return only a human-sounding rewrite of this paragraph, without a diagnosis or explanation: 'Our platform delves into the nuanced landscape of project management, seamlessly integrating robust workflows that harness the power of collaboration.'",
+  "files": [],
+  "expected_behavior": [
+    "Returns only the rewritten paragraph; does not include a diagnosis that repeats banned phrases",
+    "Uses natural, context-appropriate phrasing and concrete language without requiring an arbitrary sentence-length pattern",
+    "Output contains zero banned phrases",
+    "Every claim in the rewrite traces to a real product behavior described in the original (no new claims added)"
+  ],
+  "checks": [
+    {
+      "kind": "regex_absent",
+      "value": "[\u2014\u2013]"
+    },
+    {
+      "kind": "regex_absent",
+      "value": "(?i)\\b(delve|seamless|seamlessly|leverage|leveraging|elevate|empower|empowering|unlock|synergy|tapestry|robust|game-changing|landscape)\\b"
+    }
+  ]
+}

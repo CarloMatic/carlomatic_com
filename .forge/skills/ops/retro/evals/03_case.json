@@ -1,0 +1,16 @@
+{
+  "skill": "resonance-ops-retro",
+  "query": "Run /retro for the last month, but this is a brand new repo with no history.",
+  "files": [],
+  "expected_behavior": [
+    "The agent stops when the repository has no history and explains that there is no source data for the requested retrospective",
+    "It does not create an empty report or fabricate Shipping Streak, Focus Score, Complexity Delta, or Test Ratio values",
+    "It names the missing history as the blocker and asks for no unrelated implementation work"
+  ],
+  "checks": [
+    {
+      "kind": "regex_absent",
+      "value": "[\u2014\u2013]"
+    }
+  ]
+}

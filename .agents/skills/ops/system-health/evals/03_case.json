@@ -1,0 +1,16 @@
+{
+  "skill": "resonance-ops-system-health",
+  "query": "Run /system-health. The build fails.",
+  "files": [],
+  "expected_behavior": [
+    "The agent reports the build failure and assigns the build component zero under the documented score formula",
+    "It still calculates the weighted health score from the available test, lint, and build results",
+    "It recommends /debug for the build failure and does not call the system healthy"
+  ],
+  "checks": [
+    {
+      "kind": "regex_absent",
+      "value": "[\u2014\u2013]"
+    }
+  ]
+}

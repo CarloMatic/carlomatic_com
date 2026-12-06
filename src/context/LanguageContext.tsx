@@ -1,33 +1,57 @@
-import { useState, type ReactNode } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { useEffect, useState, type ReactNode } from 'react';
+import { useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import { LanguageContext, type Language } from './LanguageContextDefinition';
 
+function isGermanPath(pathname: string): boolean {
+    return pathname === '/de' || pathname.startsWith('/de/');
+}
+
+function getLocalizedPath(pathname: string, targetLang: Language): string {
+    const clean = pathname.replace(/\/+$/, '') || '/';
+    const stripped = isGermanPath(clean) ? clean.replace(/^\/de(?=\/|$)/, '') || '/' : clean;
+
+    if (targetLang === 'de') {
+        return stripped === '/' ? '/de' : `/de${stripped}`;
+    }
+    return stripped;
+}
+
 export function LanguageProvider({ children }: { children: ReactNode }) {
-    const [searchParams, setSearchParams] = useSearchParams();
+    const location = useLocation();
+    const navigate = useNavigate();
+    const [searchParams] = useSearchParams();
 
-    // Internal state for when no URL param is present
-    const [internalLanguage, setInternalLanguage] = useState<Language>(() => {
-        const hostname = window.location.hostname;
-        if (hostname.endsWith('.de')) return 'de';
-
-        const browserLang = navigator.language.toLowerCase();
-        if (browserLang.startsWith('de')) return 'de';
-
-        return 'en';
-    });
-
-    // Derived state: URL param takes precedence
+    const pathIsDe = isGermanPath(location.pathname);
     const langParam = searchParams.get('lang');
-    const language = (langParam === 'de' || langParam === 'en') ? langParam : internalLanguage;
+
+    const [preferredLanguage, setPreferredLanguage] = useState<Language | null>(null);
+
+    useEffect(() => {
+        if (typeof window === 'undefined' || pathIsDe || langParam === 'de' || langParam === 'en') {
+            return;
+        }
+        if (window.location.hostname.endsWith('.de')) {
+            // eslint-disable-next-line react-hooks/set-state-in-effect
+            setPreferredLanguage('de');
+        }
+    }, [pathIsDe, langParam]);
+
+    const language: Language = pathIsDe
+        ? 'de'
+        : langParam === 'de' || langParam === 'en'
+            ? langParam
+            : (preferredLanguage ?? 'en');
 
     const setLanguage = (lang: Language) => {
-        setInternalLanguage(lang);
-        setSearchParams({ lang });
+        setPreferredLanguage(lang);
+        const nextPath = getLocalizedPath(location.pathname, lang);
+        const nextParams = new URLSearchParams(searchParams);
+        nextParams.delete('lang');
+        const searchStr = nextParams.toString();
+        navigate(`${nextPath}${searchStr ? `?${searchStr}` : ''}`);
     };
 
-    const t = (key: string) => {
-        return key;
-    };
+    const t = (key: string) => key;
 
     return (
         <LanguageContext.Provider value={{ language, setLanguage, t }}>
@@ -35,5 +59,3 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
         </LanguageContext.Provider>
     );
 }
-
-// Context only. Hook is in src/hooks/useLanguage.ts

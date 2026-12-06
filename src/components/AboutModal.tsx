@@ -1,6 +1,8 @@
+import { useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X } from 'lucide-react';
 import { useLanguage } from '../hooks/useLanguage';
+import { profile } from '../data/profile';
 
 interface AboutModalProps {
     isOpen: boolean;
@@ -9,79 +11,85 @@ interface AboutModalProps {
 
 export function AboutModal({ isOpen, onClose }: AboutModalProps) {
     const { language } = useLanguage();
+    const closeButtonRef = useRef<HTMLButtonElement>(null);
 
-    const content = {
-        en: {
-            title: "About Carlo Matic",
-            text: [
-                "Geek at heart, networker by passion.",
-                "For three decades, I have been turning 'crazy ideas' into Red Dot award-winning realities. I live at the intersection of bits, branding, and business strategy. As CEO of Interactive Pioneers, I help ambitious brands stand out through innovation.",
-                "When I'm not deep-diving into AI or crypto on the Nerd Show, you'll find me e-foiling or traveling the world with my Leica.",
-                "Let's make waves together."
-            ]
-        },
-        de: {
-            title: "Über Carlo Matic",
-            text: [
-                "Geek im Herzen, Networker aus Leidenschaft.",
-                "Seit drei Jahrzehnten verwandle ich 'verrückte Ideen' in Red Dot-prämierte Realitäten. Ich lebe an der Schnittstelle von Bits, Branding und Business-Strategie. Als CEO von Interactive Pioneers helfe ich ambitionierten Marken, mit Innovationen herauszustechen.",
-                "Wenn ich nicht gerade in der Nerd Show in KI oder Krypto eintauche, findest du mich beim E-Foilen oder in der Welt unterwegs mit meiner Leica.",
-                "Lass uns gemeinsam Wellen schlagen."
-            ]
-        }
-    };
+    useEffect(() => {
+        if (!isOpen) return;
+
+        const previousOverflow = document.body.style.overflow;
+        document.body.style.overflow = 'hidden';
+        closeButtonRef.current?.focus();
+
+        const handleKeyDown = (event: KeyboardEvent) => {
+            if (event.key === 'Escape') {
+                onClose();
+            }
+        };
+
+        window.addEventListener('keydown', handleKeyDown);
+        return () => {
+            document.body.style.overflow = previousOverflow;
+            window.removeEventListener('keydown', handleKeyDown);
+        };
+    }, [isOpen, onClose]);
+
+    const aboutContent = profile.about[language];
 
     return (
         <AnimatePresence>
             {isOpen && (
                 <>
-                    {/* Backdrop */}
                     <motion.div
                         initial={{ opacity: 0 }}
                         animate={{ opacity: 1 }}
                         exit={{ opacity: 0 }}
-                        onClick={onClose}
-                        className="fixed inset-0 bg-black/40 backdrop-blur-sm z-40"
+                        aria-hidden="true"
+                        className="fixed inset-0 bg-black/45 backdrop-blur-sm z-40"
                     />
 
-                    {/* Modal */}
                     <motion.div
-                        initial={{ opacity: 0, scale: 0.95, y: 20 }}
+                        initial={{ opacity: 0, scale: 0.96, y: 16 }}
                         animate={{ opacity: 1, scale: 1, y: 0 }}
-                        exit={{ opacity: 0, scale: 0.95, y: 20 }}
+                        exit={{ opacity: 0, scale: 0.96, y: 16 }}
+                        data-testid="about-modal-backdrop"
                         className="fixed inset-0 z-50 flex items-center justify-center p-4"
-                        onClick={(e) => e.stopPropagation()} // Prevent closing when clicking modal
+                        onClick={onClose}
                     >
                         <div
                             role="dialog"
                             aria-modal="true"
-                            className="bg-white rounded-[32px] max-w-2xl w-full p-8 md:p-12 shadow-2xl relative overflow-hidden border border-white/20"
+                            aria-labelledby="about-modal-title"
+                            onClick={(e) => e.stopPropagation()}
+                            className="bg-white rounded-[32px] max-w-2xl w-full p-8 md:p-12 shadow-2xl relative overflow-hidden border border-gray-200"
                         >
-
-                            {/* Close Button */}
                             <button
-                                aria-label="Close"
+                                ref={closeButtonRef}
+                                type="button"
+                                aria-label={language === 'de' ? 'Schließen' : 'Close'}
                                 onClick={onClose}
-                                className="absolute top-6 right-6 p-2 rounded-full hover:bg-gray-100 transition-colors text-gray-400 hover:text-gray-900"
+                                className="absolute top-6 right-6 p-2 rounded-full hover:bg-gray-100 transition-colors text-gray-600 hover:text-gray-900 cursor-pointer"
                             >
-                                <X size={24} />
+                                <X size={24} aria-hidden="true" />
                             </button>
 
-                            {/* Content */}
                             <div className="space-y-6">
-                                <h2 className="text-3xl md:text-4xl font-bold text-gray-900 tracking-tight">
-                                    {content[language].title}
+                                <h2
+                                    id="about-modal-title"
+                                    className="text-3xl md:text-4xl font-bold text-gray-900 tracking-tight pr-8"
+                                >
+                                    {aboutContent.title}
                                 </h2>
 
-                                <div className="space-y-4 text-lg text-gray-600 leading-relaxed font-light">
-                                    {content[language].text.map((paragraph, index) => (
-                                        <p key={index} className={index === 0 ? "font-medium text-gray-900 text-xl" : ""}>
+                                <div className="space-y-4 text-lg text-gray-700 leading-relaxed font-light">
+                                    {aboutContent.paragraphs.map((paragraph, index) => (
+                                        <p
+                                            key={index}
+                                            className={index === 0 ? 'font-medium text-gray-900 text-xl' : ''}
+                                        >
                                             {paragraph}
                                         </p>
                                     ))}
                                 </div>
-
-                                {/* Signature removed */}
                             </div>
                         </div>
                     </motion.div>

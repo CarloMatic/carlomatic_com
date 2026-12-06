@@ -1,44 +1,60 @@
 import { Suspense, lazy, useState } from 'react';
 import { Hero } from '../components/Hero';
+import { BentoGrid } from '../components/BentoGrid';
+import { VideoGrid } from '../components/VideoGrid';
 import { Footer } from '../components/Footer';
 import { SEO } from '../components/SEO';
 import { useLanguage } from '../hooks/useLanguage';
+import { profile, routeMeta } from '../data/profile';
 
-// Lazy load heavy components
-const BentoGrid = lazy(() => import('../components/BentoGrid').then(module => ({ default: module.BentoGrid })));
-const VideoGrid = lazy(() => import('../components/VideoGrid').then(module => ({ default: module.VideoGrid })));
-const SnakeGame = lazy(() => import('../components/games/SnakeGame').then(module => ({ default: module.SnakeGame })));
+const SnakeGame = lazy(() =>
+    import('../components/games/SnakeGame').then((module) => ({ default: module.SnakeGame }))
+);
 
 export function Home() {
     const { language } = useLanguage();
     const [isSnakeOpen, setIsSnakeOpen] = useState(false);
 
-    const titles = {
-        en: "Carlo Matic | Digital Innovator & Future Tech Strategist",
-        de: "Carlo Matic | Digitaler Innovator & Future Tech Strategist"
-    };
-
-    const descriptions = {
-        en: "Digital Innovator, CEO of Interactive Pioneers & Angel Investor. Shaping the future of Interaction, AI & Brands. Host of Die Nerd Show.",
-        de: "Digitaler Innovator, CEO von Interactive Pioneers & Angel Investor. Die Zukunft von Interaktion, KI & Marken gestalten. Host von Die Nerd Show."
-    };
+    const meta = routeMeta.home[language];
+    const about = profile.about[language];
 
     return (
         <>
-            <SEO title={titles[language]} description={descriptions[language]} />
+            <SEO title={meta.title} description={meta.description} ogType="profile" />
 
             {isSnakeOpen && (
-                <Suspense fallback={<div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm text-white">Loading...</div>}>
+                <Suspense
+                    fallback={
+                        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm text-white">
+                            Loading...
+                        </div>
+                    }
+                >
                     <SnakeGame onClose={() => setIsSnakeOpen(false)} />
                 </Suspense>
             )}
 
-            <main className="w-full min-h-screen bg-brand-dark text-white selection:bg-brand-neon selection:text-black">
+            <main className="w-full min-h-screen bg-brand-dark text-gray-900 selection:bg-brand-neon selection:text-white">
                 <Hero onOpenSnake={() => setIsSnakeOpen(true)} />
-                <Suspense fallback={<div className="min-h-screen bg-brand-dark" />}>
-                    <BentoGrid />
-                    <VideoGrid />
-                </Suspense>
+
+                {/* Visible semantic biography shared identically between SSR and client */}
+                <section id="about" className="pt-16 px-4 w-full max-w-7xl mx-auto relative z-10">
+                    <div className="forma-panel rounded-3xl p-8 md:p-10 border border-gray-200 bg-white">
+                        <h2 className="text-2xl md:text-3xl font-bold tracking-tight text-gray-900 mb-4">
+                            {about.title}
+                        </h2>
+                        <div className="space-y-3 text-gray-700 leading-relaxed max-w-4xl">
+                            {about.paragraphs.map((paragraph, index) => (
+                                <p key={index} className={index === 0 ? 'font-semibold text-gray-900 text-lg' : ''}>
+                                    {paragraph}
+                                </p>
+                            ))}
+                        </div>
+                    </div>
+                </section>
+
+                <BentoGrid />
+                <VideoGrid />
             </main>
             <Footer onOpenSnake={() => setIsSnakeOpen(true)} />
         </>

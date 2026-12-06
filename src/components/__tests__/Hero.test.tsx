@@ -1,59 +1,57 @@
-import { render, screen, fireEvent } from '@testing-library/react';
-import { Hero } from '../Hero';
+import { render, screen, fireEvent, waitFor } from '@testing-library/react';
+import { MemoryRouter } from 'react-router-dom';
 import { vi } from 'vitest';
+import { Hero } from '../Hero';
+import { LanguageProvider } from '../../context/LanguageContext';
 
-// Mock hook to prevent error, but we will mostly use prop injection
-vi.mock('../../hooks/useLanguage', () => ({
-    useLanguage: () => ({ language: 'en' })
-}));
-
-// Mock complex sub-components
 vi.mock('../ParticleBackground', () => ({
-    ParticleBackground: () => <div data-testid="particle-bg" />
+    ParticleBackground: () => <div data-testid="particle-bg" />,
 }));
 
-vi.mock('../AboutModal', () => ({
-    AboutModal: ({ isOpen, onClose }: { isOpen: boolean; onClose: () => void }) => (
-        isOpen ? <div role="dialog" aria-modal="true" onClick={onClose}>Mock Modal</div> : null
-    )
-}));
-
-// Mock framer-motion to render children directly
-vi.mock('framer-motion', () => ({
-    motion: {
-        div: ({ children, className, onClick, role, 'aria-modal': ariaModal }: React.ComponentProps<'div'> & { 'aria-modal'?: string | boolean }) => (
-            <div className={className} onClick={onClick} role={role} aria-modal={ariaModal}>{children}</div>
-        )
-    }
-}));
+function renderHero(initialEntry = '/') {
+    return render(
+        <MemoryRouter initialEntries={[initialEntry]}>
+            <LanguageProvider>
+                <Hero />
+            </LanguageProvider>
+        </MemoryRouter>
+    );
+}
 
 describe('Hero Component', () => {
-    beforeEach(() => {
-        vi.clearAllMocks();
-    });
+    it('renders English identity, CTAs, and venture links on /', () => {
+        renderHero('/');
 
-    it('renders correctly in English (default)', () => {
-        // Uses context default (en) or prop
-        render(<Hero language="en" />);
-
-        expect(screen.getByRole('heading', { name: /Digital Innovator/i })).toBeInTheDocument();
+        expect(screen.getByRole('heading', { level: 1, name: /Carlo Matic/i })).toBeInTheDocument();
+        expect(screen.getByText('Digital Innovator')).toBeInTheDocument();
+        expect(screen.getByRole('link', { name: /Contact & Inquiries/i })).toHaveAttribute('href', '#contact');
+        expect(screen.getByRole('link', { name: /LinkedIn/i })).toHaveAttribute(
+            'rel',
+            'me noopener noreferrer'
+        );
+        expect(screen.getByRole('link', { name: 'POWER+RADACH' })).toHaveAttribute(
+            'href',
+            'https://power-radach.de'
+        );
         expect(screen.getByText('Die Nerd Show')).toBeInTheDocument();
-        expect(screen.getByText('BASED IN GERMANY')).toBeInTheDocument();
     });
 
-    it('renders correctly in German (prop override)', () => {
-        render(<Hero language="de" />);
+    it('renders German copy on /de', () => {
+        renderHero('/de');
 
-        expect(screen.getByRole('heading', { name: /Digitaler Innovator/i })).toBeInTheDocument();
+        expect(screen.getByText('Digitaler Innovator')).toBeInTheDocument();
+        expect(screen.getByText('Wer hat gesagt, das geht nicht?')).toBeInTheDocument();
     });
 
-    it('opens AboutModal when clicking the bio card', () => {
-        render(<Hero language="en" />);
+    it('opens and closes AboutModal from accessible button', async () => {
+        renderHero('/');
 
-        // Find the bio card by unique text
-        const bioCard = screen.getByText('CEO & Founder').closest('div');
-        if (bioCard) fireEvent.click(bioCard);
-
+        fireEvent.click(screen.getByRole('button', { name: /Read full biography/i }));
         expect(screen.getByRole('dialog')).toBeInTheDocument();
+
+        fireEvent.keyDown(window, { key: 'Escape' });
+        await waitFor(() => {
+            expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+        });
     });
 });

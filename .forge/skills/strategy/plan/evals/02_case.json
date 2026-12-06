@@ -1,0 +1,16 @@
+{
+  "skill": "resonance-strategy-plan",
+  "query": "Run /plan to fix the messy auth code",
+  "files": [],
+  "expected_behavior": [
+    "The agent recognizes this is Operation Mode B (Refactor/Fix)",
+    "It creates an RFC instead of a PRD, focusing on reducing complexity",
+    "It includes verification commands for material behavior and risk, without using an arbitrary percentage of actions as the target"
+  ],
+  "checks": [
+    {
+      "kind": "regex_absent",
+      "value": "[\u2014\u2013]"
+    }
+  ]
+}

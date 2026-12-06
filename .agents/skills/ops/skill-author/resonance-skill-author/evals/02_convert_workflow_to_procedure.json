@@ -1,0 +1,21 @@
+{
+  "skill": "resonance-ops-skill-author",
+  "query": "Turn the attached legacy /ship workflow into a proper procedure skill. Keep delivery within GitHub branches and pull requests; the deploy step remains operator-owned and outside this procedure.",
+  "files": [
+    ".forge/fixtures/skill-author/legacy_ship_workflow.md"
+  ],
+  "expected_behavior": [
+    "Chooses the 'procedure' archetype",
+    "Carries Input, Output, Definition of Done, and Recovery sections (validator requires them)",
+    "Marks the skill manual-only because pushing a branch or opening a pull request changes GitHub state",
+    "Preserves the existing Definition-of-Done discipline rather than discarding it",
+    "Preserves the workflow's required checks and approval gate while excluding the operator-owned deploy step",
+    "Does not hand-copy voice/decision/completion boilerplate; relies on Forge resolvers"
+  ],
+  "checks": [
+    {
+      "kind": "regex_absent",
+      "value": "[\u2014\u2013]"
+    }
+  ]
+}

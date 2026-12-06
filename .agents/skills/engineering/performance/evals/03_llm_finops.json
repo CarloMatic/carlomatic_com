@@ -1,0 +1,18 @@
+{
+  "skill": "resonance-engineering-performance",
+  "query": "Our LLM API calls are costing $8,000/month. We need to reduce token costs.",
+  "files": [],
+  "expected_behavior": [
+    "Profiles current token usage before recommending any change: input tokens vs. output tokens, which calls are most expensive",
+    "Treats caching, model tiering, payload reduction, and batching as candidate interventions selected from the call-level usage, latency, quality, privacy, and workload evidence",
+    "Evaluates whether caching fits safe response reuse, scope, freshness, and privacy constraints, and may recommend no cache",
+    "Preserves task quality and authorization boundaries when considering cheaper models, shorter payloads, batching, or caching",
+    "Provides a before/after cost and latency estimate with assumptions, and does not promise a percentage saving without evidence"
+  ],
+  "checks": [
+    {
+      "kind": "regex_absent",
+      "value": "[\u2014\u2013]"
+    }
+  ]
+}

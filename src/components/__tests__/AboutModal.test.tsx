@@ -1,16 +1,13 @@
 import { render, screen, fireEvent } from '@testing-library/react';
-import { AboutModal } from '../AboutModal';
-import { vi } from 'vitest';
-import { LanguageProvider } from '../../context/LanguageContext';
 import { MemoryRouter } from 'react-router-dom';
+import { vi } from 'vitest';
+import { AboutModal } from '../AboutModal';
+import { LanguageProvider } from '../../context/LanguageContext';
 
-// Helper to render with real Provider
 const renderWithProvider = (ui: React.ReactNode, initialEntry = '/') => {
     return render(
         <MemoryRouter initialEntries={[initialEntry]}>
-            <LanguageProvider>
-                {ui}
-            </LanguageProvider>
+            <LanguageProvider>{ui}</LanguageProvider>
         </MemoryRouter>
     );
 };
@@ -18,20 +15,30 @@ const renderWithProvider = (ui: React.ReactNode, initialEntry = '/') => {
 describe('AboutModal', () => {
     it('does not render when closed', () => {
         renderWithProvider(<AboutModal isOpen={false} onClose={vi.fn()} />);
-        expect(screen.queryByText(/About/i)).not.toBeInTheDocument();
+        expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
     });
 
-    it('renders when open', () => {
+    it('renders with accessible labelledby when open', () => {
         renderWithProvider(<AboutModal isOpen={true} onClose={vi.fn()} />);
-        expect(screen.getByRole('dialog')).toBeInTheDocument();
+        const dialog = screen.getByRole('dialog');
+        expect(dialog).toHaveAttribute('aria-labelledby', 'about-modal-title');
+        expect(screen.getByRole('heading', { name: 'About Carlo Matic' })).toBeInTheDocument();
     });
 
-    it('calls onClose when close button is clicked', () => {
+    it('calls onClose on close button, backdrop click, and Escape key, but not inner click', () => {
         const onClose = vi.fn();
         renderWithProvider(<AboutModal isOpen={true} onClose={onClose} />);
 
-        const closeButton = screen.getByRole('button', { name: /Close/i });
-        fireEvent.click(closeButton);
-        expect(onClose).toHaveBeenCalled();
+        fireEvent.click(screen.getByRole('dialog'));
+        expect(onClose).not.toHaveBeenCalled();
+
+        fireEvent.click(screen.getByTestId('about-modal-backdrop'));
+        expect(onClose).toHaveBeenCalledTimes(1);
+
+        fireEvent.keyDown(window, { key: 'Escape' });
+        expect(onClose).toHaveBeenCalledTimes(2);
+
+        fireEvent.click(screen.getByRole('button', { name: /Close/i }));
+        expect(onClose).toHaveBeenCalledTimes(3);
     });
 });

@@ -1,0 +1,16 @@
+{
+  "skill": "resonance-ops-update-roadmap",
+  "query": "Run /update-roadmap, but state.md doesn't exist",
+  "files": [],
+  "expected_behavior": [
+    "The agent stops before modifying project state because .resonance/01_state.md is missing",
+    "It reports the missing prerequisite and suggests initializing the project with /init",
+    "It does not create a partial state file or claim to have reconciled roadmap items"
+  ],
+  "checks": [
+    {
+      "kind": "regex_absent",
+      "value": "[\u2014\u2013]"
+    }
+  ]
+}

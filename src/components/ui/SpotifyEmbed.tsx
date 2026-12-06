@@ -1,4 +1,5 @@
-import { Play } from 'lucide-react';
+import { useState } from 'react';
+import { ExternalLink, Play } from 'lucide-react';
 import { useCookieContext } from '../../context/CookieContext';
 import { useLanguage } from '../../hooks/useLanguage';
 
@@ -6,90 +7,102 @@ interface SpotifyEmbedProps {
     episodeId: string;
     title: string;
     className?: string;
-    thumbnailSrc?: string;
+    thumbnailSrc: string;
 }
 
 export function SpotifyEmbed({ episodeId, title, className = '', thumbnailSrc }: SpotifyEmbedProps) {
-    const { cookieConsent, setCookieConsent } = useCookieContext();
+    const { mediaAllowed } = useCookieContext();
     const { language } = useLanguage();
+    const [enabledLocally, setEnabledLocally] = useState(false);
 
-    const allowed = cookieConsent === 'accepted';
+    const allowed = mediaAllowed || enabledLocally;
+    const episodeUrl = `https://open.spotify.com/episode/${episodeId}`;
 
     const content = {
         en: {
-            blocked: "Please accept cookies to listen to this podcast.",
-            enable: "Enable Content"
+            enable: 'Load Spotify Player',
+            openExternal: 'Spotify',
         },
         de: {
-            blocked: "Bitte Cookies akzeptieren, um den Podcast zu hören.",
-            enable: "Inhalt aktivieren"
-        }
+            enable: 'Spotify-Player laden',
+            openExternal: 'Spotify',
+        },
     };
 
     if (allowed) {
         return (
-            <div className={`h-[154px] w-full rounded-3xl overflow-hidden border border-gray-200 bg-black ${className}`}>
+            <div
+                className={`h-[154px] w-full rounded-3xl overflow-hidden border border-gray-200 bg-black ${className}`}
+            >
                 <iframe
+                    title={title}
                     style={{ borderRadius: '12px' }}
                     src={`https://open.spotify.com/embed/episode/${episodeId}?utm_source=generator&theme=0`}
                     width="100%"
                     height="152"
-                    frameBorder="0"
                     allowFullScreen
-                    allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+                    allow="autoplay; encrypted-media; fullscreen; picture-in-picture"
                     loading="lazy"
-                    className="w-full h-full"
+                    referrerPolicy="strict-origin-when-cross-origin"
+                    className="w-full h-full border-0"
                 />
             </div>
         );
     }
 
-    // Blocked State
     return (
-        <div
-            className={`cursor-pointer group relative h-[154px] w-full rounded-3xl overflow-hidden border border-gray-200 bg-black ${className}`}
-            onClick={() => {
-                if (cookieConsent === 'declined') {
-                    setCookieConsent(null);
-                } else {
-                    setCookieConsent('accepted');
-                }
-            }}
+        <article
+            className={`group relative h-[154px] w-full rounded-3xl overflow-hidden border border-gray-200 bg-black ${className}`}
         >
-            {/* Background Blur */}
-            <div
-                className="absolute inset-0 bg-cover bg-center opacity-40 blur-xl"
-                style={{ backgroundImage: `url(${thumbnailSrc})` }}
+            <img
+                src={thumbnailSrc}
+                alt=""
+                aria-hidden="true"
+                loading="lazy"
+                decoding="async"
+                width="300"
+                height="300"
+                className="absolute inset-0 w-full h-full object-cover opacity-35 blur-xl scale-110"
             />
 
-            <div className="absolute inset-0 flex items-center p-4">
-                {/* Square Thumbnail Left */}
+            <div className="relative z-10 h-full flex items-center p-4 gap-4">
                 <img
                     src={thumbnailSrc}
-                    alt={`Play ${title}`}
-                    className="h-full w-auto rounded-xl shadow-lg group-hover:scale-105 grayscale opacity-60 group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-500 z-10 mr-6"
+                    alt={title}
+                    className="h-full aspect-square w-auto rounded-xl shadow-lg group-hover:scale-105 grayscale opacity-75 group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-500 object-cover"
                     loading="lazy"
                     decoding="async"
                     width="150"
                     height="150"
                 />
 
-                {/* Text Content */}
-                <div className="flex-1 z-20 flex flex-col justify-center items-start">
-                    <div className="flex items-center gap-3 mb-2">
-                        <div className="w-10 h-10 bg-white/10 backdrop-blur-md rounded-full flex items-center justify-center border border-white/20 group-hover:scale-110 group-hover:bg-brand-neon group-hover:border-brand-neon transition-all duration-300">
-                            <Play className="w-4 h-4 text-white group-hover:text-black fill-current ml-0.5" />
-                        </div>
-                        <span className="text-white font-bold text-sm line-clamp-1">{title}</span>
-                    </div>
+                <div className="flex-1 min-w-0 flex flex-col justify-between h-full py-1">
+                    <h3 className="text-white font-bold text-sm line-clamp-2 leading-snug">{title}</h3>
 
-                    <div className="bg-black/40 backdrop-blur-md px-3 py-1.5 rounded-lg">
-                        <span className="text-brand-neon text-[10px] font-bold uppercase tracking-widest">
-                            {content[language].enable}
-                        </span>
+                    <div className="flex flex-wrap items-center gap-2">
+                        <button
+                            type="button"
+                            onClick={() => setEnabledLocally(true)}
+                            aria-label={`${content[language].enable}: ${title}`}
+                            className="inline-flex items-center gap-2 bg-white/15 hover:bg-brand-neon text-white px-3 py-1.5 rounded-lg text-[11px] font-bold uppercase tracking-wider transition-colors cursor-pointer"
+                        >
+                            <Play className="w-3.5 h-3.5 fill-current" aria-hidden="true" />
+                            <span>{content[language].enable}</span>
+                        </button>
+
+                        <a
+                            href={episodeUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label={`${title} (${content[language].openExternal})`}
+                            className="inline-flex items-center gap-1 text-white/85 hover:text-white underline text-[11px]"
+                        >
+                            {content[language].openExternal}
+                            <ExternalLink size={12} aria-hidden="true" />
+                        </a>
                     </div>
                 </div>
             </div>
-        </div>
+        </article>
     );
 }
