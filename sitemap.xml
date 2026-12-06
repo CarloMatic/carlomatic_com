@@ -1,9 +1,46 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://carlomatic.com/</loc>
-    <lastmod>2026-01-19</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://carlomatic.com/" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://carlomatic.com/de" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://carlomatic.com/" />
+    <lastmod>2026-12-06</lastmod>
+  </url>
+  <url>
+    <loc>https://carlomatic.com/de</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://carlomatic.com/" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://carlomatic.com/de" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://carlomatic.com/" />
+    <lastmod>2026-12-06</lastmod>
+  </url>
+  <url>
+    <loc>https://carlomatic.com/imprint</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://carlomatic.com/imprint" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://carlomatic.com/de/imprint" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://carlomatic.com/imprint" />
+    <lastmod>2026-12-06</lastmod>
+  </url>
+  <url>
+    <loc>https://carlomatic.com/de/imprint</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://carlomatic.com/imprint" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://carlomatic.com/de/imprint" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://carlomatic.com/imprint" />
+    <lastmod>2026-12-06</lastmod>
+  </url>
+  <url>
+    <loc>https://carlomatic.com/privacy</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://carlomatic.com/privacy" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://carlomatic.com/de/privacy" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://carlomatic.com/privacy" />
+    <lastmod>2026-12-06</lastmod>
+  </url>
+  <url>
+    <loc>https://carlomatic.com/de/privacy</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://carlomatic.com/privacy" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://carlomatic.com/de/privacy" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://carlomatic.com/privacy" />
+    <lastmod>2026-12-06</lastmod>
   </url>
 </urlset>

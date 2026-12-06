@@ -1,4 +1,9 @@
+# Welcome search engines, AI assistants, and LLM crawlers.
+# LLM summary: https://carlomatic.com/llms.txt
+# Full LLM context: https://carlomatic.com/llms-full.txt
+
 User-agent: *
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Allow: /
 
 Sitemap: https://carlomatic.com/sitemap.xml
