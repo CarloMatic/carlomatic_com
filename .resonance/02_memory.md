@@ -9,7 +9,7 @@ The compound-knowledge index for `carlomatic.com`. Loaded at the start of every 
 - **No `onClick` window.open for primary links.** Search and LLM bots do not treat JS `onClick` handlers as links; use semantic `<a href="..." rel="me noopener noreferrer">` elements.
 
 ## Decisions
-- 2026-12-06 **Keep Cloudflare DNS on Grey Cloud (`proxied: false`) for now.** GitHub Pages serves HTTPS and 301 redirects directly; enabling Cloudflare proxy requires updating the GDPR Privacy Policy for Cloudflare Inc. first.
+- 2026-12-06 **Enable Cloudflare Proxy (Orange Cloud, `proxied: true`) with `ssl: full`, edge security headers, bot-open settings, and GDPR CDN disclosure in `Privacy.tsx`.** Provides HTTP/3, Brotli, Early Hints, HSTS, `frame-ancestors 'none'`, and Cloudflare Bot Analytics without blocking AI crawlers.
 - 2026-12-06 **Use `BrowserRouter` + static prerendered HTML files (`dist/imprint/index.html`, `dist/privacy/index.html`, `dist/404.html`)** with a `LegacyHashRedirect` shim for old `#/imprint` and `#/privacy` links.
 - 2026-12-06 **Upgrade project to Resonance v2.5.47** using the transactional updater (`resonance_update.py`).
 

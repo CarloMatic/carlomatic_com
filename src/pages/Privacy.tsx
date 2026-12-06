@@ -82,7 +82,7 @@ function GermanPrivacyContent() {
             </section>
 
             <section>
-                <h2 className="text-xl font-bold text-gray-900 mb-2">2. Hosting &amp; DNS</h2>
+                <h2 className="text-xl font-bold text-gray-900 mb-2">2. Hosting, CDN &amp; DNS</h2>
                 <p>
                     <strong>GitHub Pages (Hosting):</strong> Diese Website wird bei GitHub Inc., 88 Colin P Kelly Jr
                     St, San Francisco, CA 94107, USA gehostet. Beim Aufruf der Website erfasst GitHub technisch
@@ -101,10 +101,14 @@ function GermanPrivacyContent() {
                     .
                 </p>
                 <p className="mt-3">
-                    <strong>Cloudflare (DNS):</strong> Für die Namensauflösung (DNS-only, ohne Proxy-Weiterleitung der
-                    Seiteninhalte) nutzen wir Cloudflare, Inc., 101 Townsend St, San Francisco, CA 94107, USA auf
-                    Grundlage von Art. 6 Abs. 1 lit. f DSGVO (stabile DNS-Infrastruktur). Cloudflare ist nach dem
-                    EU-US Data Privacy Framework zertifiziert. Weitere Informationen:{' '}
+                    <strong>Cloudflare (CDN, Reverse Proxy &amp; DNS):</strong> Zur sicheren und schnellen Auslieferung
+                    (Content Delivery Network, DDoS-Schutz, TLS-Verschlüsselung, Caching und DNS) wird der Datenverkehr
+                    über die Infrastruktur von Cloudflare, Inc., 101 Townsend St, San Francisco, CA 94107, USA geleitet.
+                    Dabei verarbeitet Cloudflare technisch erforderliche Verbindungsdaten (z. B. IP-Adresse,
+                    Zeitstempel, HTTP-Header, Sicherheitssignale) auf Grundlage von Art. 6 Abs. 1 lit. f DSGVO
+                    (berechtigtes Interesse an Sicherheit, Verfügbarkeit und Performance). Cloudflare ist nach dem
+                    EU-US Data Privacy Framework (DPF) zertifiziert; ergänzend gelten Standardvertragsklauseln (SCC).
+                    Weitere Informationen:{' '}
                     <a
                         href="https://www.cloudflare.com/privacypolicy/"
                         target="_blank"
@@ -265,7 +269,7 @@ function EnglishPrivacyContent() {
             </section>
 
             <section>
-                <h2 className="text-xl font-bold text-gray-900 mb-2">2. Hosting &amp; DNS</h2>
+                <h2 className="text-xl font-bold text-gray-900 mb-2">2. Hosting, CDN &amp; DNS</h2>
                 <p>
                     <strong>GitHub Pages (Hosting):</strong> This website is hosted by GitHub Inc., 88 Colin P Kelly Jr
                     St, San Francisco, CA 94107, USA. GitHub collects technically necessary server log data (such as IP
@@ -283,9 +287,13 @@ function EnglishPrivacyContent() {
                     .
                 </p>
                 <p className="mt-3">
-                    <strong>Cloudflare (DNS):</strong> Domain name resolution (DNS-only, no proxying of web traffic) is
-                    provided by Cloudflare, Inc., 101 Townsend St, San Francisco, CA 94107, USA under Art. 6(1)(f) GDPR
-                    (reliable DNS infrastructure). Cloudflare participates in the EU-US Data Privacy Framework. Details:{' '}
+                    <strong>Cloudflare (CDN, Reverse Proxy &amp; DNS):</strong> For fast and secure delivery (Content
+                    Delivery Network, DDoS protection, TLS encryption, caching, and DNS), web traffic is routed through
+                    Cloudflare, Inc., 101 Townsend St, San Francisco, CA 94107, USA. Cloudflare processes technically
+                    necessary connection metadata (such as IP address, timestamp, HTTP headers, security signals) under
+                    Art. 6(1)(f) GDPR (legitimate interest in security, availability, and performance). Cloudflare
+                    participates in the EU-US Data Privacy Framework (DPF), supplemented by Standard Contractual Clauses
+                    (SCCs). Details:{' '}
                     <a
                         href="https://www.cloudflare.com/privacypolicy/"
                         target="_blank"

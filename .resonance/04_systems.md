@@ -11,4 +11,4 @@
 - **Prerendering**: `src/entry-prerender.tsx` compiled via `vite build --ssr` and executed by `scripts/prerender.mjs` to emit `dist/index.html`, `dist/imprint/index.html`, `dist/privacy/index.html`, and `dist/404.html`.
 - **Routing**: Clean paths (`/`, `/imprint`, `/privacy`) with `LegacyHashRedirect` for old `#/imprint` and `#/privacy` hashes.
 - **i18n**: Client-side EN/DE via `LanguageContext` (`?lang=de|en`, `.de` TLD, or `navigator.language`).
-- **Deployment**: Static `dist/` pushed to `gh-pages` branch; DNS managed in Cloudflare (`proxied: false`).
+- **Deployment**: Static `dist/` pushed to `gh-pages` branch; fronted by Cloudflare CDN/Reverse Proxy (`proxied: true`, `ssl: full`, HSTS + edge security headers).

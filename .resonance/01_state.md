@@ -6,7 +6,7 @@
 
 ## Recent Completed Work
 - Updated Resonance framework in-repo to `v2.5.47` via transactional `resonance_update.py`.
-- Reconfigured Cloudflare zone `carlomatic.com` (`55a2d7459a1ca2bf608871a5a99132a7`) for full bot/LLM openness (`is_robots_txt_managed: false`, `bot_preference_sync_enabled: false`, `ai_training/ai_user/ai_search: disabled`, `min_tls_version: 1.2`, `always_use_https: on`, `email_obfuscation: off`, `early_hints: on`, `speed_brain: on`). DNS remains `proxied: false` (GitHub Pages origin).
+- Reconfigured Cloudflare zone `carlomatic.com` (`55a2d7459a1ca2bf608871a5a99132a7`) with Orange Cloud Proxy (`proxied: true` on apex & `www`), full bot/LLM openness (`is_robots_txt_managed: false`, `bot_preference_sync_enabled: false`, `ai_training/ai_user/ai_search: disabled`, `browser_check: off`, `security_level: low`), HSTS + `nosniff`, edge security headers (`X-Frame-Options: DENY`, `Referrer-Policy`, `Permissions-Policy`, `Content-Security-Policy: frame-ancestors 'none'`), `0rtt: on`, `early_hints: on`, `speed_brain: on`, and updated `Privacy.tsx` for Cloudflare CDN/Reverse Proxy.
 - Implemented build-time HTML prerendering (`src/entry-prerender.tsx`, `scripts/prerender.mjs`) for `/`, `/imprint`, `/privacy`, and `404.html`.
 - Upgraded SEO & LLM infrastructure (`index.html` `@graph` JSON-LD, `SEO.tsx`, `BrowserRouter`, `llms.txt`, `llms-full.txt`, `robots.txt` Content Signals, `sitemap.xml`, real YouTube titles, semantic `<a rel="me">` links, moved `stats.html` out of `dist/`).
 

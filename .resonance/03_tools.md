@@ -9,7 +9,7 @@
 
 ## Infrastructure & External Services
 - **Hosting**: GitHub Pages (`carlomatic.github.io`, custom domain `carlomatic.com` via `public/CNAME`)
-- **DNS / Edge**: Cloudflare Free Plan (Zone ID `55a2d7459a1ca2bf608871a5a99132a7`, Account `86a814d1d6cb392eb34b7dd2dcaeae1a`, DNS-only)
+- **DNS / Edge**: Cloudflare Free Plan (Zone ID `55a2d7459a1ca2bf608871a5a99132a7`, Account `86a814d1d6cb392eb34b7dd2dcaeae1a`, Orange Cloud proxied with edge security headers & bot-open config)
 - **Analytics**: Google Analytics 4 (`react-ga4`, gated behind cookie consent, ID via `VITE_GA_MEASUREMENT_ID` in `.env`)
 - **Embeds**: YouTube (`youtube-nocookie.com`) and Spotify (`open.spotify.com`), both gated behind cookie consent
 
